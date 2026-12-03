@@ -1,64 +1,182 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guia Prático de Compras e Licitações Públicas | Lei nº 14.133/2021</title>
-  <meta name="description" content="Guia prático sobre compras públicas e licitações sob a Lei nº 14.133/2021, modalidades, fases e checklist de conformidade.">
-  <meta name="author" content="Edson Silva dos Passos">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos/estilo.css">
-  <script src="scripts/app.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+:root {
+  --cor-primaria: #123c69;
+  --cor-secundaria: #1e293b;
+  --cor-fundo: #f8fafc;
+  --cor-superficie: #ffffff;
+  --cor-borda: #cbd5e1;
+  --cor-destaque: #e0f2fe;
+}
 
-  <header class="topo-site">
-    <div class="container barra-topo">
-      <a class="marca" href="index.html">Guia de Compras e Licitações</a>
-      <button type="button" class="botao-menu" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
-        Menu
-      </button>
-      <nav id="menu-principal" class="navegacao-principal" aria-label="Navegação principal">
-        <ul>
-          <li><a href="index.html" aria-current="page">Início</a></li>
-          <li><a href="modalidades.html">Modalidades</a></li>
-          <li><a href="consulta.html">Checklist e Consulta</a></li>
-          <li><a href="referencias.html">Referências</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+* {
+  box-sizing: border-box;
+}
 
-  <main id="conteudo-principal">
-    <section class="hero">
-      <div class="container grade-hero">
-        <div class="hero-texto">
-          <p class="selo">Lei nº 14.133/2021</p>
-          <h1>Guia Prático de Compras e Licitações Públicas</h1>
-          <p>Orientações objetivas sobre modalidades, fases do processo licitatório e conferência documental para fornecedores e equipes de compras públicas.</p>
-          <div class="acoes-hero">
-            <a class="botao botao-primario" href="modalidades.html">Explorar Modalidades</a>
-            <a class="botao botao-secundario" href="consulta.html">Checklist e Consulta</a>
-          </div>
-        </div>
-        <div class="hero-midia">
-          <img src="imagens/processo-licitatorio.webp" alt="Análise estratégica e tecnológica de processos licitatórios em mesa de trabalho" width="640" height="426">
-        </div>
-      </div>
-    </section>
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--cor-fundo);
+  color: #0f172a;
+  line-height: 1.6;
+}
 
-    <section class="secao">
-      <div class="container">
-        <h2>Pilares do Processo Licitatório</h2>
-        <p class="subtitulo">A conformidade na Nova Lei de Licitações depende de planejamento, leitura técnica do edital e controle documental.</p>
-        <div class="grade-cards">
-          <article class="card">
-            <h3>Planejamento e Edital</h3>
-            <p>A definição clara do objeto, do termo de referência e das regras do edital sustenta a competitividade e reduz impugnações.</p>
-          </article>
-          <article class="card">
-            <h3>Seleção e Julgamento</h3>
-            <p>O acompanhamento
+header {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+#titulo-curso {
+  display: block;
+  text-align: center;
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 1.15rem 1rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: var(--cor-secundaria);
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.85rem 1.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: var(--cor-destaque);
+  color: #0f172a;
+}
+
+main {
+  max-width: 980px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+}
+
+main h1 {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 1.9rem;
+  margin: 0.25rem 0 0.75rem;
+  color: var(--cor-primaria);
+}
+
+.card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h2 {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.card h3 {
+  margin: 1rem 1.25rem 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: center;
+  color: var(--cor-secundaria);
+}
+
+.sobre-conteudo {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.sobre-conteudo p {
+  margin: 0;
+}
+
+.local-conteudo {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+.local-conteudo figure {
+  margin: 0;
+  flex-shrink: 0;
+  max-width: 200px;
+  text-align: center;
+}
+
+.local-conteudo figcaption {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #334155;
+  margin-top: 0.35rem;
+}
+
+.local-conteudo p {
+  margin: 0;
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.card ul {
+  margin: auto 0;
+  padding: 1.25rem 1.25rem 1.25rem 2.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.card a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+footer {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+footer p {
+  margin: 0.3rem 0;
+}
+
+#ultimaModificacao {
+  color: #fde047;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-conteudo,
+  .local-conteudo {
+    flex-direction: column;
+  }
+}
