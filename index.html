@@ -1,182 +1,63 @@
-:root {
-  --cor-primaria: #123c69;
-  --cor-secundaria: #1e293b;
-  --cor-fundo: #f8fafc;
-  --cor-superficie: #ffffff;
-  --cor-borda: #cbd5e1;
-  --cor-destaque: #e0f2fe;
-}
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WDD 131 – Fundamentos da Web Dinâmica - Edson Silva dos Passos</title>
+  <meta name="description" content="WDD 131 – Fundamentos da Web Dinâmica - Edson Silva dos Passos. Página inicial do curso com apresentação pessoal, Porto Alegre no Rio Grande do Sul e links de estudo.">
+  <meta name="author" content="Edson Silva dos Passos">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/base.css">
+  <script src="scripts/obterdatas.js" defer></script>
+</head>
+<body>
+  <header>
+    <span id="titulo-curso">WDD131 – Fundamentos da Web Dinâmica</span>
+    <nav>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://byupw.instructure.com/" target="_blank" rel="noopener">Canvas</a>
+      <a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/3?lang=por&id=p7#p7" target="_blank" rel="noopener">Escritura Favorita</a>
+      <a href="projeto/index.html">Projeto Final</a>
+    </nav>
+  </header>
 
-* {
-  box-sizing: border-box;
-}
+  <main>
+    <h1>Edson Silva dos Passos</h1>
 
-body {
-  margin: 0;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background-color: var(--cor-fundo);
-  color: #0f172a;
-  line-height: 1.6;
-}
+    <section class="card">
+      <h2>Sobre Mim</h2>
+      <div class="sobre-conteudo">
+        <p>Olá! Meu nome é Edson Silva dos Passos, moro em Porto Alegre, Rio Grande do Sul, Brasil. Sou bacharel em Administração pela ULBRA, atuo na área comercial e de licitações públicas e estou cursando Desenvolvimento de Software na BYU–Idaho.</p>
+        <img src="imagens/processo-licitatorio.webp" alt="Edson Silva dos Passos analisando processos e dados em mesa de trabalho" width="220" height="147">
+      </div>
 
-header {
-  background-color: var(--cor-primaria);
-  color: #ffffff;
-}
+      <h3>Porto Alegre, Rio Grande do Sul</h3>
+      <div class="local-conteudo">
+        <figure>
+          <img src="imagens/processo-licitatorio.webp" alt="Representação visual de planejamento e organização em Porto Alegre, Rio Grande do Sul" width="200" height="133">
+          <figcaption>Porto Alegre — Rio Grande do Sul</figcaption>
+        </figure>
+        <p>Porto Alegre é a capital do Rio Grande do Sul, localizada às margens do Lago Guaíba. A cidade reúne instituições de ensino, cultura, comércio e iniciativas de tecnologia que fazem parte do meu dia a dia.</p>
+      </div>
+    </section>
 
-#titulo-curso {
-  display: block;
-  text-align: center;
-  font-family: "Merriweather", Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  padding: 1.15rem 1rem;
-}
+    <section class="card">
+      <h2>Recursos de Estudo</h2>
+      <ul>
+        <li><a href="https://developer.mozilla.org/pt-BR/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+        <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+        <li><a href="https://css-tricks.com/" target="_blank" rel="noopener">CSS-Tricks</a></li>
+        <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">Validador HTML W3C</a></li>
+        <li><a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener">Validador CSS W3C</a></li>
+      </ul>
+    </section>
+  </main>
 
-nav {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  flex-wrap: wrap;
-  background-color: var(--cor-secundaria);
-}
-
-nav a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 600;
-  padding: 0.85rem 1.25rem;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-nav a:hover,
-nav a:focus {
-  background-color: var(--cor-destaque);
-  color: #0f172a;
-}
-
-main {
-  max-width: 980px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.25rem;
-}
-
-main h1 {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-family: "Merriweather", Georgia, serif;
-  font-size: 1.9rem;
-  margin: 0.25rem 0 0.75rem;
-  color: var(--cor-primaria);
-}
-
-.card {
-  background-color: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.card h2 {
-  margin: 0;
-  padding: 0.85rem 1rem;
-  background-color: var(--cor-primaria);
-  color: #ffffff;
-  font-size: 1.15rem;
-  text-align: center;
-}
-
-.card h3 {
-  margin: 1rem 1.25rem 0.5rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--cor-borda);
-  text-align: center;
-  color: var(--cor-secundaria);
-}
-
-.sobre-conteudo {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 1rem 1.25rem 0.5rem;
-}
-
-.sobre-conteudo p {
-  margin: 0;
-}
-
-.local-conteudo {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 0.75rem 1.25rem 1.25rem;
-}
-
-.local-conteudo figure {
-  margin: 0;
-  flex-shrink: 0;
-  max-width: 200px;
-  text-align: center;
-}
-
-.local-conteudo figcaption {
-  font-size: 0.8rem;
-  font-style: italic;
-  color: #334155;
-  margin-top: 0.35rem;
-}
-
-.local-conteudo p {
-  margin: 0;
-}
-
-.card img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
-.card ul {
-  margin: auto 0;
-  padding: 1.25rem 1.25rem 1.25rem 2.25rem;
-  display: grid;
-  gap: 0.65rem;
-}
-
-.card a {
-  color: var(--cor-primaria);
-  font-weight: 600;
-}
-
-footer {
-  background-color: var(--cor-primaria);
-  color: #ffffff;
-  text-align: center;
-  padding: 1rem;
-  margin-top: 2rem;
-}
-
-footer p {
-  margin: 0.3rem 0;
-}
-
-#ultimaModificacao {
-  color: #fde047;
-  font-size: 0.9rem;
-}
-
-@media (max-width: 768px) {
-  main {
-    grid-template-columns: 1fr;
-  }
-
-  .sobre-conteudo,
-  .local-conteudo {
-    flex-direction: column;
-  }
-}
+  <footer>
+    <p>&copy;<span id="anoatual"></span> 🌍 Edson Silva dos Passos 🌍 Rio Grande do Sul, Brasil</p>
+    <p id="ultimaModificacao"></p>
+  </footer>
+</body>
+</html>
