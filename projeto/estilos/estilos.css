@@ -304,7 +304,10 @@ h3 {
 }
 
 input[type="text"],
-input[type="number"] {
+input[type="email"],
+input[type="number"],
+select,
+textarea {
   width: 100%;
   padding: 0.6rem 0.75rem;
   border: 1px solid #8fa1b3;
@@ -413,8 +416,7 @@ input[type="number"] {
     display: none;
   }
 
-  .navegacao-principal,
-  .navegacao-principal.aberto {
+  .navegacao-principal {
     display: block;
     width: auto;
   }

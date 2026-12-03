@@ -1,22 +1,330 @@
 const CHAVE_CHECKLIST = "guia_licitacoes_checklist_v1";
+const CHAVE_CONSULTAS = "guia_licitacoes_consultas_v1";
 
-const ITENS_PADRAO = [
-  { id: "edital", texto: "Ler edital completo, anexos e termo de referência", concluido: false },
-  { id: "certidoes", texto: "Conferir certidões fiscais, trabalhistas e FGTS dentro da validade", concluido: false },
-  { id: "proposta", texto: "Validar planilha de custos, tributos, frete e margem", concluido: false },
-  { id: "prazos", texto: "Registrar datas de impugnação, envio de proposta e lances", concluido: false }
+const MODALIDADES_LICITACAO = [
+  {
+    id: "pregao",
+    nome: "Pregão Eletrônico",
+    categoria: "comum",
+    fundamento: "Art. 6º, XLI e Art. 29 da Lei nº 14.133/2021",
+    indicacao: "Bens e serviços comuns, com disputa aberta de lances em plataforma eletrônica."
+  },
+  {
+    id: "concorrencia",
+    nome: "Concorrência",
+    categoria: "especial",
+    fundamento: "Art. 6º, XXXVIII e Art. 28, II da Lei nº 14.133/2021",
+    indicacao: "Obras, serviços especiais de engenharia e bens ou serviços especiais."
+  },
+  {
+    id: "concurso",
+    nome: "Concurso",
+    categoria: "selecao",
+    fundamento: "Art. 6º, XXXIX e Art. 28, III da Lei nº 14.133/2021",
+    indicacao: "Trabalhos técnicos, científicos ou artísticos, mediante critérios especializados."
+  },
+  {
+    id: "leilao",
+    nome: "Leilão",
+    categoria: "selecao",
+    fundamento: "Art. 6º, XL e Art. 31 da Lei nº 14.133/2021",
+    indicacao: "Alienação de bens móveis inservíveis ou imóveis da Administração a quem oferecer maior lance."
+  },
+  {
+    id: "dialogo-competitivo",
+    nome: "Diálogo Competitivo",
+    categoria: "especial",
+    fundamento: "Art. 6º, XLII e Art. 32 da Lei nº 14.133/2021",
+    indicacao: "Contratações complexas com inovação tecnológica ou solução indisponível no mercado."
+  },
+  {
+    id: "dispensa-licitacao",
+    nome: "Dispensa de Licitação",
+    categoria: "direta",
+    fundamento: "Art. 75 da Lei nº 14.133/2021",
+    indicacao: "Contratação direta em hipóteses legais específicas, como valores dentro do limite legal."
+  }
 ];
 
-function configurarMenu() {
-  const botaoMenu = document.getElementById("btn-menu");
-  const menuPrincipal = document.getElementById("menu-principal");
-  if (!botaoMenu || !menuPrincipal) return;
+const ITENS_INICIAIS_CHECKLIST = [
+  { id: 1, texto: "Conferir objeto, especificações técnicas e prazos do edital", concluido: false },
+  { id: 2, texto: "Validar certidões fiscais, trabalhistas e FGTS", concluido: false },
+  { id: 3, texto: "Revisar balanço patrimonial e índices econômico-financeiros", concluido: false },
+  { id: 4, texto: "Separar atestados de capacidade técnica compatíveis", concluido: false }
+];
+
+function configurarMenuMobile() {
+  const botaoMenu = document.querySelector("#btn-menu");
+  const navPrincipal = document.querySelector("#menu-principal");
+
+  if (!botaoMenu || !navPrincipal) {
+    return;
+  }
 
   botaoMenu.addEventListener("click", () => {
-    const aberto = menuPrincipal.classList.toggle("aberto");
-    botaoMenu.setAttribute("aria-expanded", String(aberto));
+    const estaAberto = navPrincipal.classList.toggle("aberto");
+    botaoMenu.setAttribute("aria-expanded", `${estaAberto}`);
+    botaoMenu.setAttribute(
+      "aria-label",
+      estaAberto ? "Fechar menu de navegação" : "Abrir menu de navegação"
+    );
   });
 }
+
+function obterChecklistSalvo() {
+  const dadosSalvos = localStorage.getItem(CHAVE_CHECKLIST);
+
+  if (!dadosSalvos) {
+    localStorage.setItem(CHAVE_CHECKLIST, JSON.stringify(ITENS_INICIAIS_CHECKLIST));
+    return [...ITENS_INICIAIS_CHECKLIST];
+  }
+
+  const itensParseados = JSON.parse(dadosSalvos);
+  return Array.isArray(itensParseados) ? itensParseados : [...ITENS_INICIAIS_CHECKLIST];
+}
+
+function salvarChecklist(itens) {
+  localStorage.setItem(CHAVE_CHECKLIST, JSON.stringify(itens));
+}
+
+function renderizarChecklist(itens) {
+  const listaEl = document.querySelector("#lista-checklist");
+  const contadorEl = document.querySelector("#contador-checklist");
+
+  if (!listaEl || !contadorEl) {
+    return;
+  }
+
+  const concluidos = itens.filter((item) => item.concluido).length;
+  contadorEl.textContent = `${concluidos} de ${itens.length} itens concluídos`;
+
+  if (itens.length === 0) {
+    listaEl.innerHTML = `<li class="item-checklist"><span>Nenhum item no checklist. Adicione uma verificação acima.</span></li>`;
+    return;
+  }
+
+  listaEl.innerHTML = itens
+    .map(
+      (item) => `
+      <li class="item-checklist ${item.concluido ? "concluido" : ""}">
+        <label>
+          <input type="checkbox" data-id="${item.id}" ${item.concluido ? "checked" : ""}>
+          <span>${item.texto}</span>
+        </label>
+        <button type="button" class="btn-remover" data-remover="${item.id}" aria-label="Remover item ${item.texto}">Remover</button>
+      </li>
+    `
+    )
+    .join("");
+}
+
+function configurarChecklist() {
+  const formChecklist = document.querySelector("#form-checklist");
+  const inputItem = document.querySelector("#novo-item-checklist");
+  const listaEl = document.querySelector("#lista-checklist");
+  const btnLimparConcluidos = document.querySelector("#btn-limpar-concluidos");
+
+  if (!formChecklist || !inputItem || !listaEl) {
+    return;
+  }
+
+  let itens = obterChecklistSalvo();
+  renderizarChecklist(itens);
+
+  formChecklist.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const textoLimpo = inputItem.value.trim();
+
+    if (textoLimpo.length < 3) {
+      inputItem.focus();
+      return;
+    }
+
+    const novoItem = {
+      id: Date.now(),
+      texto: textoLimpo,
+      concluido: false
+    };
+
+    itens = [...itens, novoItem];
+    salvarChecklist(itens);
+    renderizarChecklist(itens);
+    inputItem.value = "";
+    inputItem.focus();
+  });
+
+  listaEl.addEventListener("change", (event) => {
+    const alvo = event.target;
+    if (!(alvo instanceof HTMLInputElement) || alvo.type !== "checkbox") {
+      return;
+    }
+
+    const idAlvo = Number(alvo.dataset.id);
+    itens = itens.map((item) =>
+      item.id === idAlvo ? { ...item, concluido: alvo.checked } : item
+    );
+    salvarChecklist(itens);
+    renderizarChecklist(itens);
+  });
+
+  listaEl.addEventListener("click", (event) => {
+    const alvo = event.target;
+    if (!(alvo instanceof HTMLElement) || !alvo.dataset.remover) {
+      return;
+    }
+
+    const idRemover = Number(alvo.dataset.remover);
+    itens = itens.filter((item) => item.id !== idRemover);
+    salvarChecklist(itens);
+    renderizarChecklist(itens);
+  });
+
+  if (btnLimparConcluidos) {
+    btnLimparConcluidos.addEventListener("click", () => {
+      itens = itens.filter((item) => !item.concluido);
+      salvarChecklist(itens);
+      renderizarChecklist(itens);
+    });
+  }
+}
+
+function renderizarModalidades(categoriaSelecionada) {
+  const containerCards = document.querySelector("#lista-modalidades");
+  if (!containerCards) {
+    return;
+  }
+
+  const filtradas =
+    categoriaSelecionada === "todas"
+      ? MODALIDADES_LICITACAO
+      : MODALIDADES_LICITACAO.filter((item) => item.categoria === categoriaSelecionada);
+
+  containerCards.innerHTML = filtradas
+    .map(
+      (modalidade) => `
+      <article class="card">
+        <p class="selo">${modalidade.categoria.toUpperCase()}</p>
+        <h3>${modalidade.nome}</h3>
+        <p>${modalidade.indicacao}</p>
+        <p class="detalhe-item">Base legal: ${modalidade.fundamento}</p>
+      </article>
+    `
+    )
+    .join("");
+}
+
+function configurarFiltrosModalidades() {
+  const barraFiltros = document.querySelector("#barra-filtros");
+  if (!barraFiltros) {
+    return;
+  }
+
+  renderizarModalidades("todas");
+
+  barraFiltros.addEventListener("click", (event) => {
+    const botao = event.target.closest(".filtro-btn");
+    if (!botao) {
+      return;
+    }
+
+    const categoria = botao.dataset.categoria || "todas";
+    const botoes = barraFiltros.querySelectorAll(".filtro-btn");
+
+    botoes.forEach((btn) => {
+      btn.classList.toggle("ativo", btn === botao);
+    });
+
+    renderizarModalidades(categoria);
+  });
+}
+
+function renderizarConsultasSalvas() {
+  const listaConsultas = document.querySelector("#lista-consultas");
+  if (!listaConsultas) {
+    return;
+  }
+
+  const armazenadas = JSON.parse(localStorage.getItem(CHAVE_CONSULTAS) || "[]");
+
+  if (!Array.isArray(armazenadas) || armazenadas.length === 0) {
+    listaConsultas.innerHTML = `<li class="item-checklist"><span>Nenhuma consulta registrada ainda.</span></li>`;
+    return;
+  }
+
+  listaConsultas.innerHTML = armazenadas
+    .map(
+      (consulta) => `
+      <li class="item-checklist">
+        <div>
+          <strong>${consulta.nome}</strong> (${consulta.perfil}) — <span>${consulta.assunto}</span>
+          <p class="detalhe-item">${consulta.mensagem}</p>
+        </div>
+      </li>
+    `
+    )
+    .join("");
+}
+
+function configurarFormularioConsulta() {
+  const formConsulta = document.querySelector("#form-consulta");
+  const resultadoEl = document.querySelector("#resultado-consulta");
+
+  if (!formConsulta || !resultadoEl) {
+    return;
+  }
+
+  renderizarConsultasSalvas();
+
+  formConsulta.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const nomeInput = document.querySelector("#nome-contato");
+    const emailInput = document.querySelector("#email-contato");
+    const perfilSelect = document.querySelector("#perfil-contato");
+    const assuntoInput = document.querySelector("#assunto-contato");
+    const mensagemTextarea = document.querySelector("#mensagem-contato");
+
+    if (!nomeInput || !emailInput || !perfilSelect || !assuntoInput || !mensagemTextarea) {
+      return;
+    }
+
+    const nome = nomeInput.value.trim();
+    const email = emailInput.value.trim();
+    const perfil = perfilSelect.value;
+    const assunto = assuntoInput.value.trim();
+    const mensagem = mensagemTextarea.value.trim();
+
+    if (nome.length < 2 || !email.includes("@") || assunto.length < 3 || mensagem.length < 10) {
+      resultadoEl.innerHTML = `<p><strong>Atenção:</strong> Preencha todos os campos obrigatórios com informações válidas (mensagem com pelo menos 10 caracteres).</p>`;
+      return;
+    }
+
+    const novaConsulta = {
+      id: Date.now(),
+      nome,
+      email,
+      perfil,
+      assunto,
+      mensagem
+    };
+
+    const consultasAtuais = JSON.parse(localStorage.getItem(CHAVE_CONSULTAS) || "[]");
+    const listaAtualizada = Array.isArray(consultasAtuais)
+      ? [novaConsulta, ...consultasAtuais]
+      : [novaConsulta];
+
+    localStorage.setItem(CHAVE_CONSULTAS, JSON.stringify(listaAtualizada));
+
+    resultadoEl.innerHTML = `<p><strong>Consulta registrada:</strong> Obrigado, ${nome}. Sua dúvida sobre "${assunto}" foi salva localmente.</p>`;
+    formConsulta.reset();
+    renderizarConsultasSalvas();
+  });
+}
+
+configurarMenuMobile();
+configurarFiltrosModalidades();
+configurarChecklist();
+configurarFormularioConsulta();
 
 function configurarFiltrosModalidades() {
   const botoes = document.querySelectorAll(".filtro-btn");

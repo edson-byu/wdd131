@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modalidades de Licitação | Guia Prático de Compras Públicas</title>
-  <meta name="description" content="Conheça as modalidades licitatórias previstas na Lei nº 14.133/2021 e quando cada uma se aplica.">
+  <title>Modalidades de Licitação | Guia de Compras e Licitações</title>
+  <meta name="description" content="Consulte e filtre as modalidades e hipóteses de contratação da Lei nº 14.133/2021.">
   <meta name="author" content="Edson Silva dos Passos">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,15 +17,15 @@
 
   <header class="topo-site">
     <div class="container barra-topo">
-      <a class="marca" href="index.html">Guia B2G • Lei 14.133</a>
+      <a class="marca" href="index.html">Guia de Compras e Licitações</a>
       <button type="button" class="botao-menu" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
-        ☰
+        Menu
       </button>
       <nav id="menu-principal" class="navegacao-principal" aria-label="Navegação principal">
         <ul>
           <li><a href="index.html">Início</a></li>
           <li><a href="modalidades.html" aria-current="page">Modalidades</a></li>
-          <li><a href="consulta.html">Checklist e Simulador</a></li>
+          <li><a href="consulta.html">Checklist e Consulta</a></li>
           <li><a href="referencias.html">Referências</a></li>
         </ul>
       </nav>
@@ -34,54 +34,25 @@
 
   <main id="conteudo-principal" class="secao">
     <div class="container">
-      <h1>Modalidades de Licitação (Art. 28 da Lei nº 14.133/2021)</h1>
-      <p class="subtitulo">Filtre as modalidades para identificar o formato aplicável conforme o tipo de objeto e critério de seleção.</p>
+      <h1>Modalidades e Contratação Direta</h1>
+      <p class="subtitulo">Filtre as modalidades previstas na Lei nº 14.133/2021 de acordo com o enquadramento do objeto.</p>
 
-      <div class="barra-filtros" role="group" aria-label="Filtrar modalidades">
-        <button type="button" class="filtro-btn ativo" data-filtro="todas">Todas</button>
-        <button type="button" class="filtro-btn" data-filtro="bens">Bens e Serviços Comuns</button>
-        <button type="button" class="filtro-btn" data-filtro="obras">Obras e Serviços Especiais</button>
-        <button type="button" class="filtro-btn" data-filtro="parcerias">Soluções e Parcerias</button>
+      <div class="barra-filtros" id="barra-filtros" role="group" aria-label="Filtrar modalidades por categoria">
+        <button type="button" class="filtro-btn ativo" data-categoria="todas">Todas</button>
+        <button type="button" class="filtro-btn" data-categoria="comum">Bens e Serviços Comuns</button>
+        <button type="button" class="filtro-btn" data-categoria="especial">Especiais e Complexas</button>
+        <button type="button" class="filtro-btn" data-categoria="selecao">Seleção e Alienação</button>
+        <button type="button" class="filtro-btn" data-categoria="direta">Contratação Direta</button>
       </div>
 
-      <div class="grade-cards" id="lista-modalidades">
-        <article class="card" data-categoria="bens">
-          <h2>Pregão</h2>
-          <p>Modalidade obrigatória para aquisição de bens e serviços comuns, cujos padrões de desempenho e qualidade podem ser objetivamente definidos no edital.</p>
-          <p class="detalhe-item">Critério comum: menor preço ou maior desconto.</p>
-        </article>
-
-        <article class="card" data-categoria="obras parcerias">
-          <h2>Concorrência</h2>
-          <p>Voltada à contratação de bens e serviços especiais e de obras e serviços comuns e especiais de engenharia, conforme os critérios legais.</p>
-          <p class="detalhe-item">Critérios: menor preço, melhor técnica, conteúdo artístico ou maior retorno econômico.</p>
-        </article>
-
-        <article class="card" data-categoria="bens parcerias">
-          <h2>Concurso</h2>
-          <p>Utilizado para escolha de trabalho técnico, científico ou artístico, mediante remuneração ou prêmio estabelecido no edital.</p>
-          <p class="detalhe-item">Avaliação: comissão especial ou banca técnica.</p>
-        </article>
-
-        <article class="card" data-categoria="bens">
-          <h2>Leilão</h2>
-          <p>Destinado à alienação de bens imóveis ou de bens móveis inservíveis ou legalmente apreendidos a quem oferecer o maior lance.</p>
-          <p class="detalhe-item">Critério: maior lance, igual ou superior ao valor da avaliação.</p>
-        </article>
-
-        <article class="card" data-categoria="obras parcerias">
-          <h2>Diálogo Competitivo</h2>
-          <p>Aplicado quando a Administração precisa desenvolver uma ou mais alternativas capazes de atender às suas necessidades em cenários complexos ou inovadores.</p>
-          <p class="detalhe-item">Etapas: diálogo estruturado seguido de fase competitiva.</p>
-        </article>
-      </div>
+      <div class="grade-cards" id="lista-modalidades"></div>
     </div>
   </main>
 
   <footer class="rodape-site">
     <div class="container conteudo-rodape">
-      <p>Guia Prático de Compras e Licitações Públicas • Projeto WDD 131</p>
-      <p><a href="referencias.html">Fontes e legislação</a></p>
+      <p>Guia Prático de Compras e Licitações Públicas — Projeto WDD 131</p>
+      <p><a href="referencias.html">Referências</a></p>
     </div>
   </footer>
 </body>
