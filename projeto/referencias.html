@@ -3,37 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fontes normativas e referências utilizadas no Guia Prático de Compras e Licitações Públicas.">
-  <title>Guia Prático de Compras e Licitações Públicas | Referências</title>
+  <title>Referências Normativas | Guia Prático de Compras Públicas</title>
+  <meta name="description" content="Normas oficiais e portais institucionais de referência para compras públicas e licitações.">
+  <meta name="author" content="Edson Silva dos Passos">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/estilo.css">
+  <script src="scripts/app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Referências e Fontes</h1>
-    <p>Fontes de referência citadas no Guia Prático de Compras e Licitações Públicas.</p>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="topo-site">
+    <div class="container barra-topo">
+      <a class="marca" href="index.html">Guia B2G • Lei 14.133</a>
+      <button type="button" class="botao-menu" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
+        ☰
+      </button>
+      <nav id="menu-principal" class="navegacao-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="modalidades.html">Modalidades</a></li>
+          <li><a href="consulta.html">Checklist e Simulador</a></li>
+          <li><a href="referencias.html" aria-current="page">Referências</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Legislação e Fontes Oficiais</h2>
-      <ul>
-        <li>Brasil. Lei nº 14.133, de 1º de abril de 2021. Lei de Licitações e Contratos Administrativos. Portal Nacional de Contratações Públicas (PNCP) / Planalto.</li>
-        <li>Brasil. Decreto nº 11.462, de 31 de março de 2023. Regulamenta o Sistema de Registro de Preços (SRP).</li>
-      </ul>
-    </section>
+  <main id="conteudo-principal" class="secao">
+    <div class="container">
+      <h1>Referências Normativas e Portais</h1>
+      <p class="subtitulo">Base legal e plataformas oficiais consultadas para acompanhamento de licitações e contratos públicos.</p>
 
-    <section>
-      <h2>Referências Visuais e de Desenvolvimento</h2>
-      <ul>
-        <li>Representação visual de etapas de compras e licitações públicas elaborada para o projeto no âmbito da disciplina WDD 131.</li>
-        <li>Tipografia: fontes <em>Montserrat</em> e <em>Roboto</em> disponibilizadas via Google Fonts.</li>
-      </ul>
-    </section>
+      <ul class="lista-referencias">
+        <li class="card">
+          <h2>Lei nº 14.133, de 1º de abril de 2021</h2>
+          <p>Lei de Licitações e Contratos Administrativos, que estabelece normas gerais de licitação e contratação para as Administrações Públicas diretas, autárquicas e fundacionais da União, dos Estados, do Distrito Federal e dos Municípios.</p>
+          <p><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm" target="_blank" rel="noopener noreferrer">Acessar texto oficial no Planalto</a></p>
+        </li>
 
-    <p><a href="index.html">Voltar para a página inicial</a></p>
+        <li class="card">
+          <h2>Portal Nacional de Contratações Públicas (PNCP)</h2>
+          <p>Sítio eletrônico oficial destinado à divulgação centralizada e obrigatória dos atos exigidos pela Lei nº 14.133/2021, incluindo editais, avisos de contratação direta e contratos.</p>
+          <p><a href="https://www.gov.br/pncp/pt-br" target="_blank" rel="noopener noreferrer">Acessar o portal PNCP</a></p>
+        </li>
+
+        <li class="card">
+          <h2>Compras.gov.br (Portal de Compras do Governo Federal)</h2>
+          <p>Ambiente institucional com orientações, manuais e sistemas de compras públicas e contratações eletrônicas.</p>
+          <p><a href="https://www.gov.br/compras/pt-br" target="_blank" rel="noopener noreferrer">Acessar Compras.gov.br</a></p>
+        </li>
+      </ul>
+    </div>
   </main>
 
-  <footer>
-    <p>Guia Prático de Compras e Licitações Públicas — Projeto WDD 131</p>
+  <footer class="rodape-site">
+    <div class="container conteudo-rodape">
+      <p>Guia Prático de Compras e Licitações Públicas • Projeto WDD 131</p>
+      <p><a href="index.html">Voltar ao início</a></p>
+    </div>
   </footer>
 </body>
 </html>

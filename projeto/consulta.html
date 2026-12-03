@@ -3,77 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Formulário de consulta, dúvida ou acompanhamento sobre compras e licitações públicas.">
-  <title>Guia Prático de Compras e Licitações Públicas | Consulta e Contato</title>
+  <title>Checklist e Simulador de Margem | Guia Prático de Compras Públicas</title>
+  <meta name="description" content="Checklist salvo no navegador para conferência de licitações e simulador simples de composição de lance.">
+  <meta name="author" content="Edson Silva dos Passos">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos/estilo.css">
   <script src="scripts/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">Guia de Compras e Licitações</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-      <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="modalidades.html">Modalidades e Checklist</a>
-        <a href="consulta.html" aria-current="page">Consulta e Contato</a>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="topo-site">
+    <div class="container barra-topo">
+      <a class="marca" href="index.html">Guia B2G • Lei 14.133</a>
+      <button type="button" class="botao-menu" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
+        ☰
+      </button>
+      <nav id="menu-principal" class="navegacao-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="modalidades.html">Modalidades</a></li>
+          <li><a href="consulta.html" aria-current="page">Checklist e Simulador</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="page-head">
-      <h1>Consulta e Contato</h1>
-      <p>Envie uma dúvida prática sobre editais, modalidades, habilitação ou acompanhamento de processos.</p>
-    </section>
+  <main id="conteudo-principal" class="secao">
+    <div class="container grade-dupla">
+      <section class="painel" aria-labelledby="titulo-checklist">
+        <h1 id="titulo-checklist">Checklist Operacional</h1>
+        <p class="subtitulo">Marque os itens concluídos. O estado fica salvo automaticamente neste navegador.</p>
 
-    <section class="section" aria-labelledby="form-titulo">
-      <h2 id="form-titulo">Formulário de Consulta</h2>
-      <form id="consulta-form" class="consulta-form" novalidate>
-        <div class="form-group">
-          <label for="nome">Nome completo *</label>
-          <input id="nome" name="nome" type="text" required autocomplete="name" placeholder="Ex.: Edson Passos">
+        <form id="form-novo-item" class="form-linha">
+          <label for="novo-item-texto" class="sr-only">Novo item de conferência</label>
+          <input type="text" id="novo-item-texto" name="novoItem" placeholder="Ex.: Conferir amostra ou atestado técnico" required>
+          <button type="submit" class="botao botao-primario">Adicionar</button>
+        </form>
+
+        <ul id="lista-checklist" class="lista-checklist"></ul>
+
+        <div class="acoes-rodape-painel">
+          <span id="contador-checklist" class="contador">0 de 0 concluídos</span>
+          <button type="button" id="btn-resetar-checklist" class="botao botao-secundario">Restaurar padrão</button>
         </div>
+      </section>
 
-        <div class="form-group">
-          <label for="email">E-mail *</label>
-          <input id="email" name="email" type="email" required autocomplete="email" placeholder="exemplo@dominio.com">
+      <section class="painel" aria-labelledby="titulo-simulador">
+        <h2 id="titulo-simulador">Simulador de Composição de Preço</h2>
+        <p class="subtitulo">Calcule o custo total estimado com encargos/impostos percentuais e margem pretendida.</p>
+
+        <form id="form-simulador" class="form-vertical">
+          <div class="campo">
+            <label for="custo-base">Custo unitário base (R$)</label>
+            <input type="number" id="custo-base" name="custoBase" step="0.01" min="0" value="100.00" required>
+          </div>
+
+          <div class="campo">
+            <label for="encargos-pct">Tributos, frete e encargos (%)</label>
+            <input type="number" id="encargos-pct" name="encargosPct" step="0.1" min="0" max="90" value="18" required>
+          </div>
+
+          <div class="campo">
+            <label for="margem-pct">Margem líquida desejada (%)</label>
+            <input type="number" id="margem-pct" name="margemPct" step="0.1" min="0" max="90" value="12" required>
+          </div>
+
+          <button type="submit" class="botao botao-primario">Calcular preço sugerido</button>
+        </form>
+
+        <div id="resultado-simulador" class="caixa-resultado" aria-live="polite">
+          <p>Preencha os valores e clique em calcular.</p>
         </div>
-
-        <div class="form-group">
-          <label for="perfil">Perfil do visitante *</label>
-          <select id="perfil" name="perfil" required>
-            <option value="">Selecione uma opção</option>
-            <option value="fornecedor">Fornecedor / Licitante</option>
-            <option value="gestor-publico">Equipe de Compras / Gestão Pública</option>
-            <option value="estudante">Estudante / Pesquisador</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="assunto">Assunto principal *</label>
-          <input id="assunto" name="assunto" type="text" required placeholder="Ex.: Documentação de habilitação fiscal">
-        </div>
-
-        <div class="form-group">
-          <label for="mensagem">Detalhes da consulta *</label>
-          <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Descreva sua dúvida ou necessidade..."></textarea>
-        </div>
-
-        <button class="btn btn-primary" type="submit">Registrar Consulta</button>
-      </form>
-
-      <div id="retorno-consulta" class="feedback-box" role="status" aria-live="polite"></div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Guia Prático de Compras e Licitações Públicas — Projeto WDD 131</p>
-      <a href="referencias.html">Referências</a>
+  <footer class="rodape-site">
+    <div class="container conteudo-rodape">
+      <p>Guia Prático de Compras e Licitações Públicas • Projeto WDD 131</p>
+      <p><a href="referencias.html">Fontes e legislação</a></p>
     </div>
   </footer>
 </body>

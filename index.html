@@ -1,82 +1,64 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WDD 131 - Fundamentos da Web Dinâmica | Temple Album - Édson Silva dos Passos</title>
-    <meta name="description" content="Álbum de imagens de templos da Igreja de Jesus Cristo dos Santos dos Últimos Dias no Brasil para a disciplina WDD 131.">
-    <meta name="author" content="Édson Silva dos Passos">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- CSS Externo -->
-    <link rel="stylesheet" href="estilos/base.css">
-    <link rel="stylesheet" href="estilos/templos.css">
-    <link rel="stylesheet" href="estilos/templos-grandes.css">
-
-    <!-- JavaScript Externo -->
-    <script src="scripts/obterdatas.js" defer></script>
-    <script src="scripts/templos.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Prático de Compras e Licitações Públicas | Lei nº 14.133/2021</title>
+  <meta name="description" content="Guia prático sobre compras públicas e licitações sob a Lei nº 14.133/2021, modalidades, fases e checklist de conformidade.">
+  <meta name="author" content="Edson Silva dos Passos">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos/estilo.css">
+  <script src="scripts/app.js" defer></script>
 </head>
 <body>
-    <header>
-        <span id="titulo-curso">WDD 131 - Fundamentos da Web Dinâmica</span>
-        <nav>
-            <a href="index.html">Página Inicial</a>
-            <a href="templos.html">Templos</a>
-            <a href="#antigos">Antigo</a>
-            <a href="#novos">Novo</a>
-            <a href="#grandes">Grande</a>
-            <a href="#pequenos">Pequeno</a>
-            <a href="#sobre">Sobre</a>
-        </nav>
-    </header>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-    <main>
-        <h1>Temple Album</h1>
+  <header class="topo-site">
+    <div class="container barra-topo">
+      <a class="marca" href="index.html">Guia de Compras e Licitações</a>
+      <button type="button" class="botao-menu" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
+        Menu
+      </button>
+      <nav id="menu-principal" class="navegacao-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="modalidades.html">Modalidades</a></li>
+          <li><a href="consulta.html">Checklist e Consulta</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <section class="card">
-            <h2>Álbum de Templos do Brasil</h2>
-            <div class="temple-grid">
-                <figure>
-                    <img src="imagens/sao_paulo_temple.jpg" alt="Templo de São Paulo Brasil">
-                    <figcaption>Templo de São Paulo</figcaption>
-                </figure>
-                <figure>
-                    <img src="imagens/porto_alegre_temple.jpg" alt="Templo de Porto Alegre Brasil">
-                    <figcaption>Templo de Porto Alegre</figcaption>
-                </figure>
-                <figure>
-                    <img src="imagens/curitiba_temple.jpg" alt="Templo de Curitiba Brasil">
-                    <figcaption>Templo de Curitiba</figcaption>
-                </figure>
-                <figure>
-                    <img src="imagens/campinas_temple.jpg" alt="Templo de Campinas Brasil">
-                    <figcaption>Templo de Campinas</figcaption>
-                </figure>
-                <figure>
-                    <img src="imagens/brasilia_temple.jpg" alt="Templo de Brasília Brasil">
-                    <figcaption>Templo de Brasília</figcaption>
-                </figure>
-                <figure>
-                    <img src="imagens/belem_temple.jpg" alt="Templo de Belém Brasil">
-                    <figcaption>Templo de Belém</figcaption>
-                </figure>
-            </div>
-        </section>
+  <main id="conteudo-principal">
+    <section class="hero">
+      <div class="container grade-hero">
+        <div class="hero-texto">
+          <p class="selo">Lei nº 14.133/2021</p>
+          <h1>Guia Prático de Compras e Licitações Públicas</h1>
+          <p>Orientações objetivas sobre modalidades, fases do processo licitatório e conferência documental para fornecedores e equipes de compras públicas.</p>
+          <div class="acoes-hero">
+            <a class="botao botao-primario" href="modalidades.html">Explorar Modalidades</a>
+            <a class="botao botao-secundario" href="consulta.html">Checklist e Consulta</a>
+          </div>
+        </div>
+        <div class="hero-midia">
+          <img src="imagens/processo-licitatorio.webp" alt="Análise estratégica e tecnológica de processos licitatórios em mesa de trabalho" width="640" height="426">
+        </div>
+      </div>
+    </section>
 
-        <section class="card">
-            <h2>Informações Adicionais</h2>
-            <p>Bem-vindo ao meu álbum de templos desenvolvido para o curso WDD 131.</p>
-        </section>
-    </main>
-
-    <footer>
-        <p><span>© 2026 Édson Silva dos Passos | Brasil</span></p>
-        <p><span>Brigham Young University-Idaho</span></p>
-    </footer>
-</body>
-</html>
+    <section class="secao">
+      <div class="container">
+        <h2>Pilares do Processo Licitatório</h2>
+        <p class="subtitulo">A conformidade na Nova Lei de Licitações depende de planejamento, leitura técnica do edital e controle documental.</p>
+        <div class="grade-cards">
+          <article class="card">
+            <h3>Planejamento e Edital</h3>
+            <p>A definição clara do objeto, do termo de referência e das regras do edital sustenta a competitividade e reduz impugnações.</p>
+          </article>
+          <article class="card">
+            <h3>Seleção e Julgamento</h3>
+            <p>O acompanhamento

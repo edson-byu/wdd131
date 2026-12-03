@@ -3,55 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Modalidades de licitação, critérios de julgamento e checklist interativo guardado no navegador.">
-  <title>Guia Prático de Compras e Licitações Públicas | Modalidades e Checklist</title>
+  <title>Modalidades de Licitação | Guia Prático de Compras Públicas</title>
+  <meta name="description" content="Conheça as modalidades licitatórias previstas na Lei nº 14.133/2021 e quando cada uma se aplica.">
+  <meta name="author" content="Edson Silva dos Passos">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos/estilo.css">
   <script src="scripts/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">Guia de Compras e Licitações</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-      <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="modalidades.html" aria-current="page">Modalidades e Checklist</a>
-        <a href="consulta.html">Consulta e Contato</a>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="topo-site">
+    <div class="container barra-topo">
+      <a class="marca" href="index.html">Guia B2G • Lei 14.133</a>
+      <button type="button" class="botao-menu" id="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
+        ☰
+      </button>
+      <nav id="menu-principal" class="navegacao-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="modalidades.html" aria-current="page">Modalidades</a></li>
+          <li><a href="consulta.html">Checklist e Simulador</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="page-head">
-      <h1>Modalidades e Checklist de Conferência</h1>
-      <p>Filtre as modalidades licitatórias e marque os itens essenciais para acompanhar a sua participação.</p>
-    </section>
+  <main id="conteudo-principal" class="secao">
+    <div class="container">
+      <h1>Modalidades de Licitação (Art. 28 da Lei nº 14.133/2021)</h1>
+      <p class="subtitulo">Filtre as modalidades para identificar o formato aplicável conforme o tipo de objeto e critério de seleção.</p>
 
-    <section class="section" aria-label="Filtros de modalidades">
-      <div class="filter-bar" role="group" aria-label="Filtrar por tipo de modalidade">
-        <button class="filter-btn active" type="button" data-categoria="todas">Todas</button>
-        <button class="filter-btn" type="button" data-categoria="bens-servicos">Bens e Serviços Comuns</button>
-        <button class="filter-btn" type="button" data-categoria="obras-especiais">Obras e Serviços Especiais</button>
+      <div class="barra-filtros" role="group" aria-label="Filtrar modalidades">
+        <button type="button" class="filtro-btn ativo" data-filtro="todas">Todas</button>
+        <button type="button" class="filtro-btn" data-filtro="bens">Bens e Serviços Comuns</button>
+        <button type="button" class="filtro-btn" data-filtro="obras">Obras e Serviços Especiais</button>
+        <button type="button" class="filtro-btn" data-filtro="parcerias">Soluções e Parcerias</button>
       </div>
-      <p id="contador-modalidades" class="status-text"></p>
-      <div id="lista-modalidades" class="cards-grid"></div>
-    </section>
 
-    <section class="section highlight-box" aria-labelledby="checklist-titulo">
-      <h2 id="checklist-titulo">Meu Checklist Salvo (localStorage)</h2>
-      <p id="resumo-checklist" class="status-text"></p>
-      <ul id="lista-checklist" class="checklist"></ul>
-      <button id="limpar-checklist" class="btn btn-secondary" type="button">Limpar Marcações</button>
-    </section>
+      <div class="grade-cards" id="lista-modalidades">
+        <article class="card" data-categoria="bens">
+          <h2>Pregão</h2>
+          <p>Modalidade obrigatória para aquisição de bens e serviços comuns, cujos padrões de desempenho e qualidade podem ser objetivamente definidos no edital.</p>
+          <p class="detalhe-item">Critério comum: menor preço ou maior desconto.</p>
+        </article>
+
+        <article class="card" data-categoria="obras parcerias">
+          <h2>Concorrência</h2>
+          <p>Voltada à contratação de bens e serviços especiais e de obras e serviços comuns e especiais de engenharia, conforme os critérios legais.</p>
+          <p class="detalhe-item">Critérios: menor preço, melhor técnica, conteúdo artístico ou maior retorno econômico.</p>
+        </article>
+
+        <article class="card" data-categoria="bens parcerias">
+          <h2>Concurso</h2>
+          <p>Utilizado para escolha de trabalho técnico, científico ou artístico, mediante remuneração ou prêmio estabelecido no edital.</p>
+          <p class="detalhe-item">Avaliação: comissão especial ou banca técnica.</p>
+        </article>
+
+        <article class="card" data-categoria="bens">
+          <h2>Leilão</h2>
+          <p>Destinado à alienação de bens imóveis ou de bens móveis inservíveis ou legalmente apreendidos a quem oferecer o maior lance.</p>
+          <p class="detalhe-item">Critério: maior lance, igual ou superior ao valor da avaliação.</p>
+        </article>
+
+        <article class="card" data-categoria="obras parcerias">
+          <h2>Diálogo Competitivo</h2>
+          <p>Aplicado quando a Administração precisa desenvolver uma ou mais alternativas capazes de atender às suas necessidades em cenários complexos ou inovadores.</p>
+          <p class="detalhe-item">Etapas: diálogo estruturado seguido de fase competitiva.</p>
+        </article>
+      </div>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Guia Prático de Compras e Licitações Públicas — Projeto WDD 131</p>
-      <a href="referencias.html">Referências</a>
+  <footer class="rodape-site">
+    <div class="container conteudo-rodape">
+      <p>Guia Prático de Compras e Licitações Públicas • Projeto WDD 131</p>
+      <p><a href="referencias.html">Fontes e legislação</a></p>
     </div>
   </footer>
 </body>
