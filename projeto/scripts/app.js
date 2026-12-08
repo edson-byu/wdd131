@@ -1,4 +1,4 @@
-const CHAVE_CHECKLIST = "guia_licitacoes_checklist_v1";
+﻿const CHAVE_CHECKLIST = "guia_licitacoes_checklist_v1";
 const CHAVE_CONSULTAS = "guia_licitacoes_consultas_v1";
 const CHAVE_FILTRO = "guia_licitacoes_filtro_v1";
 
@@ -79,19 +79,29 @@ function configurarMenuMobile() {
 }
 
 function obterChecklistSalvo() {
-  const dadosSalvos = localStorage.getItem(CHAVE_CHECKLIST);
+  try {
+    const dadosSalvos = localStorage.getItem(CHAVE_CHECKLIST);
 
-  if (!dadosSalvos) {
-    localStorage.setItem(CHAVE_CHECKLIST, JSON.stringify(ITENS_INICIAIS_CHECKLIST));
-    return [...ITENS_INICIAIS_CHECKLIST];
+    if (!dadosSalvos) {
+      localStorage.setItem(CHAVE_CHECKLIST, JSON.stringify(ITENS_INICIAIS_CHECKLIST));
+      return ITENS_INICIAIS_CHECKLIST.map((item) => ({ ...item }));
+    }
+
+    const itensParseados = JSON.parse(dadosSalvos);
+    return Array.isArray(itensParseados)
+      ? itensParseados
+      : ITENS_INICIAIS_CHECKLIST.map((item) => ({ ...item }));
+  } catch {
+    return ITENS_INICIAIS_CHECKLIST.map((item) => ({ ...item }));
   }
-
-  const itensParseados = JSON.parse(dadosSalvos);
-  return Array.isArray(itensParseados) ? itensParseados : [...ITENS_INICIAIS_CHECKLIST];
 }
 
 function salvarChecklist(itens) {
-  localStorage.setItem(CHAVE_CHECKLIST, JSON.stringify(itens));
+  try {
+    localStorage.setItem(CHAVE_CHECKLIST, JSON.stringify(itens));
+  } catch {
+    // Ignora falha de armazenamento se bloqueado pelo navegador
+  }
 }
 
 function renderizarChecklist(itens) {
@@ -264,16 +274,24 @@ function configurarFiltrosModalidades() {
 }
 
 function obterConsultasSalvas() {
-  const dados = localStorage.getItem(CHAVE_CONSULTAS);
-  if (!dados) {
+  try {
+    const dados = localStorage.getItem(CHAVE_CONSULTAS);
+    if (!dados) {
+      return [];
+    }
+    const parseadas = JSON.parse(dados);
+    return Array.isArray(parseadas) ? parseadas : [];
+  } catch {
     return [];
   }
-  const parseadas = JSON.parse(dados);
-  return Array.isArray(parseadas) ? parseadas : [];
 }
 
 function salvarConsultas(consultas) {
-  localStorage.setItem(CHAVE_CONSULTAS, JSON.stringify(consultas));
+  try {
+    localStorage.setItem(CHAVE_CONSULTAS, JSON.stringify(consultas));
+  } catch {
+    // Ignora falha de armazenamento se bloqueado pelo navegador
+  }
 }
 
 function renderizarConsultasSalvas() {
