@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checklist e Consulta | Guia de Compras e Licitações</title>
-  <meta name="description" content="Gerencie seu checklist documental de licitações e registre consultas técnicas com armazenamento local.">
+  <meta name="description" content="Gerencie seu checklist documental de licitações e envie consultas técnicas validadas com persistência em localStorage.">
   <meta name="author" content="Edson Silva dos Passos">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,14 +35,14 @@
   <main id="conteudo-principal" class="secao">
     <div class="container">
       <h1>Checklist Documental e Registro de Consulta</h1>
-      <p class="subtitulo">Acompanhe as etapas de habilitação e registre dúvidas técnicas sobre editais e procedimentos.</p>
+      <p class="subtitulo">Acompanhe as etapas de habilitação e registre dúvidas técnicas com persistência automática no navegador (<code>localStorage</code>).</p>
 
       <div class="grade-dupla">
         <section class="painel" aria-labelledby="titulo-checklist">
           <h2 id="titulo-checklist">Checklist Operacional</h2>
           <form class="form-linha" id="form-checklist">
             <label for="novo-item-checklist" class="sr-only">Novo item do checklist</label>
-            <input type="text" id="novo-item-checklist" name="novo-item-checklist" placeholder="Ex.: Conferir certidão estadual e municipal" required>
+            <input type="text" id="novo-item-checklist" name="novo-item-checklist" minlength="3" placeholder="Ex.: Conferir certidão estadual e municipal" required>
             <button type="submit" class="botao botao-primario">Adicionar</button>
           </form>
 
@@ -56,10 +56,10 @@
 
         <section class="painel" aria-labelledby="titulo-consulta">
           <h2 id="titulo-consulta">Formulário de Consulta</h2>
-          <form class="form-vertical" id="form-consulta" novalidate>
+          <form class="form-vertical" id="form-consulta">
             <div class="campo">
               <label for="nome-contato">Nome completo</label>
-              <input type="text" id="nome-contato" name="nome-contato" required>
+              <input type="text" id="nome-contato" name="nome-contato" minlength="2" required>
             </div>
 
             <div class="campo">
@@ -69,7 +69,7 @@
 
             <div class="campo">
               <label for="perfil-contato">Perfil de atuação</label>
-              <select id="perfil-contato" name="perfil-contato">
+              <select id="perfil-contato" name="perfil-contato" required>
                 <option value="Fornecedor / Licitante">Fornecedor / Licitante</option>
                 <option value="Equipe de Compras / Licitações">Equipe de Compras / Licitações</option>
                 <option value="Estudante / Pesquisador">Estudante / Pesquisador</option>
@@ -78,18 +78,20 @@
 
             <div class="campo">
               <label for="assunto-contato">Assunto do edital ou dúvida</label>
-              <input type="text" id="assunto-contato" name="assunto-contato" required>
+              <input type="text" id="assunto-contato" name="assunto-contato" minlength="3" required>
             </div>
 
             <div class="campo">
               <label for="mensagem-contato">Descrição da dúvida</label>
-              <textarea id="mensagem-contato" name="mensagem-contato" rows="4" required></textarea>
+              <textarea id="mensagem-contato" name="mensagem-contato" rows="4" minlength="10" required></textarea>
             </div>
 
             <button type="submit" class="botao botao-primario">Registrar consulta</button>
           </form>
 
-          <div id="resultado-consulta" aria-live="polite"></div>
+          <div class="caixa-resultado" id="resultado-consulta" aria-live="polite">
+            <p>Preencha todos os campos obrigatórios para registrar uma consulta.</p>
+          </div>
 
           <div class="secao">
             <h3>Consultas registradas neste navegador</h3>

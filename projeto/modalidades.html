@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modalidades de Licitação | Guia de Compras e Licitações</title>
-  <meta name="description" content="Consulte e filtre as modalidades e hipóteses de contratação da Lei nº 14.133/2021.">
+  <meta name="description" content="Consulte, filtre e compreenda as modalidades de licitação e hipóteses de contratação direta da Lei nº 14.133/2021.">
   <meta name="author" content="Edson Silva dos Passos">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,12 @@
   <main id="conteudo-principal" class="secao">
     <div class="container">
       <h1>Modalidades e Contratação Direta</h1>
-      <p class="subtitulo">Filtre as modalidades previstas na Lei nº 14.133/2021 de acordo com o enquadramento do objeto.</p>
+      <p class="subtitulo">Selecione uma categoria abaixo para filtrar as modalidades da Lei nº 14.133/2021 e conferir critérios de escolha e exemplos práticos.</p>
+
+      <div class="painel" style="margin-bottom: 1.5rem;">
+        <h2>Como escolher a modalidade adequada</h2>
+        <p>Na Lei nº 14.133/2021, a definição da modalidade depende da natureza do objeto (bem ou serviço comum vs. especial/complexo), da necessidade de seleção técnica ou alienação e do enquadramento legal para contratação direta. O uso correto do filtro atualiza a grade de cartões e registra a categoria ativa no <code>localStorage</code>.</p>
+      </div>
 
       <div class="barra-filtros" id="barra-filtros" role="group" aria-label="Filtrar modalidades por categoria">
         <button type="button" class="filtro-btn ativo" data-categoria="todas">Todas</button>
@@ -45,6 +50,7 @@
         <button type="button" class="filtro-btn" data-categoria="direta">Contratação Direta</button>
       </div>
 
+      <p class="contador" id="resumo-modalidades" aria-live="polite"></p>
       <div class="grade-cards" id="lista-modalidades"></div>
     </div>
   </main>
